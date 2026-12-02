@@ -9,6 +9,23 @@
     <title>Contact | Danielle Penz</title>
     <link rel="stylesheet" href="css/style.css?v=site-consistency-20261202">
     <script src="js/main.js" defer></script>
+<style>
+.contact-page .contact-preview-intro > .contact-intro {grid-area:auto;grid-column:1;grid-row:1;}
+.contact-page .contact-preview-intro h1 {max-width:none;}
+.contact-page .contact-preview-intro > .contact-conversation {grid-column:2;grid-row:1;color:var(--text);}
+@media(max-width:700px){.contact-page .contact-preview-intro > .contact-conversation{grid-column:1;grid-row:2;}}
+
+.contact-page .contact-preview-intro {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;max-width:none;}
+.contact-page .contact-preview-intro .contact-conversation {width:calc(100% - 40px);max-width:none;margin:20px;align-self:start;padding-block:48px;}
+.contact-page .contact-preview-details {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px;padding-block:56px;border-top:1px solid var(--line);align-items:start;}
+.contact-page .contact-preview-details > .inquiry-card {grid-area:auto;grid-column:2;grid-row:1;width:100%;margin:0;}
+.contact-page .contact-preview-details > .inquiry-card::before,.contact-page .contact-preview-details > .inquiry-card::after {display:none;}
+.contact-page .contact-preview-details > .inquiry-guides {grid-column:1;grid-row:1;grid-template-columns:1fr;gap:32px;margin:0;}
+.contact-page .contact-preview-details .inquiry-guides .content-section:first-child {border-top:0;padding-top:0;}
+#inquiry-title {scroll-margin-top:24px;}
+@media(max-width:900px){.contact-page .contact-preview-details{gap:32px;}}
+@media(max-width:700px){.contact-page .contact-preview-intro{grid-template-columns:1fr;gap:32px;}.contact-page .contact-preview-intro .contact-conversation{max-width:380px;}.contact-page .contact-preview-details{grid-template-columns:1fr;}.contact-page .contact-preview-details > .inquiry-card{grid-column:1;grid-row:1;}.contact-page .contact-preview-details > .inquiry-guides{grid-column:1;grid-row:2;}}
+</style>
 </head>
 
 <body class="contact-page">
@@ -31,8 +48,8 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-        <div class="contact-layout">
-            <section class="page-intro contact-intro" aria-labelledby="page-title">
+        <section class="page-intro contact-preview-intro" aria-labelledby="page-title">
+            <div class="contact-intro">
                 <p class="eyebrow">Contact</p>
 
                 <h1 id="page-title">Let’s connect.</h1>
@@ -43,7 +60,11 @@
                     that connect with my work.
                 </p>
 
-                <div class="contact-conversation" aria-hidden="true">
+                <nav class="page-jump-links" aria-label="Explore this page">
+                    <a class="button button-compact" href="#inquiry-title">Start a conversation</a>
+                </nav>
+            </div>
+                <div class="contact-conversation portfolio-art" aria-hidden="true">
                     <svg viewBox="0 0 440 210" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
                         <path d="M204 70H386Q398 70 398 82V158Q398 170 386 170H353L374 194L321 170H204Q192 170 192 158V82Q192 70 204 70Z" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
                         <path d="M42 20H244Q256 20 256 32V112Q256 124 244 124H111L66 151L77 124H42Q30 124 30 112V32Q30 20 42 20Z" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
@@ -53,8 +74,9 @@
                         <circle cx="333" cy="121" r="3" fill="currentColor"/>
                     </svg>
                 </div>
-            </section>
+        </section>
 
+        <div class="contact-preview-details">
             <section class="inquiry-card" aria-labelledby="inquiry-title">
                 <p class="eyebrow">Inquiries &amp; collaboration</p>
 
