@@ -186,15 +186,24 @@
 .portfolio-page .portfolio-jump-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  padding-block: 12px 20px;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0;
 }
 .portfolio-page .portfolio-jump-links a {
-  display: inline-block;
-  padding-block: 8px;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
+}
+.portfolio-page .portfolio-jump-links a:hover,
+.portfolio-page .portfolio-jump-links a:focus-visible {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .portfolio-page .portfolio-jump-links a::after { content: none; }
 .portfolio-page .content-section[id] { scroll-margin-top: 24px; }
@@ -219,7 +228,7 @@
   font-size: 14px;
 }
 @media (max-width: 700px) {
-      .portfolio-page .portfolio-jump-links { gap: 4px 20px; }
+      .portfolio-page .portfolio-jump-links { gap: 8px; }
   .portfolio-page .portfolio-projects-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .portfolio-page .portfolio-projects-list .portfolio-project + .portfolio-project {
     padding: 24px 0 0;
