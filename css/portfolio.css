@@ -183,27 +183,6 @@
 
 
 /* Portfolio structure review: scoped to this page. */
-.portfolio-page #main-content > .portfolio-intro {
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, .65fr);
-  align-items: center;
-  gap: 32px;
-  padding-block: 32px 28px;
-}
-.portfolio-page #main-content > .portfolio-intro h1 {
-  font-size: clamp(34px, 3.8vw, 48px);
-}
-.portfolio-page #main-content > .portfolio-intro .eyebrow { margin-bottom: 16px; }
-.portfolio-page #main-content > .portfolio-intro .page-lead {
-  font-size: 18px;
-  margin-top: 16px;
-}
-.portfolio-page #main-content > .portfolio-intro > .portfolio-art {
-  width: min(100% - 32px, 220px);
-  margin: 16px;
-  align-self: center;
-}
-.portfolio-page .portfolio-intro .portfolio-art::before,
-.portfolio-page .portfolio-intro .portfolio-art::after { width: 40px; height: 40px; }
 .portfolio-page .portfolio-jump-links {
   display: flex;
   flex-wrap: wrap;
@@ -240,16 +219,7 @@
   font-size: 14px;
 }
 @media (max-width: 700px) {
-  .portfolio-page #main-content > .portfolio-intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-block: 28px;
-  }
-  .portfolio-page #main-content > .portfolio-intro > .portfolio-art {
-    width: 150px;
-    justify-self: end;
-  }
-  .portfolio-page .portfolio-jump-links { gap: 4px 20px; }
+      .portfolio-page .portfolio-jump-links { gap: 4px 20px; }
   .portfolio-page .portfolio-projects-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .portfolio-page .portfolio-projects-list .portfolio-project + .portfolio-project {
     padding: 24px 0 0;
