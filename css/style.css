@@ -1843,3 +1843,18 @@ a.button:focus-visible {
 .content-section h2[id],
 .tech-card h2[id],
 .callout h2[id] { scroll-margin-top: 24px; }
+
+/* Keep Advocacy section links in one balanced desktop row. */
+.advocacy-page .page-jump-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.advocacy-page .page-jump-links .button {
+  min-width: 0;
+  padding-inline: 10px;
+}
+@media (min-width: 901px) {
+  .advocacy-page .page-jump-links {
+    grid-template-columns: 1.35fr 1fr 1.1fr .95fr;
+  }
+}
