@@ -1854,24 +1854,19 @@ a.button:focus-visible {
   .advocacy-page .advocacy-intro > .page-jump-links { grid-row: 2; }
 }
 
-/* Consistent introductory photo frames, without altering illustration pages. */
+/* Resize introductory portraits proportionally; always show the full image. */
 #main-content > :is(.hero, .page-intro) > .portrait-intro-frame {
   width: calc(100% - 40px);
-  max-width: 400px;
-  aspect-ratio: 4 / 3;
+  max-width: 300px;
   justify-self: center;
   margin: 20px;
 }
+#main-content > .hero > .portrait-intro-frame { max-width: 264px; }
 .portrait-intro-frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
 }
-.speaking-page .portrait-intro-frame img { object-position: 50% 20%; }
 @media (max-width: 700px) {
-  #main-content > :is(.hero, .page-intro) > .portrait-intro-frame {
-    max-width: 280px;
-  }
+  #main-content > :is(.hero, .page-intro) > .portrait-intro-frame { max-width: 240px; }
+  #main-content > .hero > .portrait-intro-frame { max-width: 211px; }
 }
-
