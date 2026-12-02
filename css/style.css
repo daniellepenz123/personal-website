@@ -1809,12 +1809,13 @@ summary {
   }
 }
 
-/* Tech introduction links match the compact portfolio navigation buttons. */
-.tech-page .tech-intro-actions {
-  gap: 8px;
-  margin-top: 24px;
+/* Shared link-button behavior and compact navigation size. */
+a.button:hover,
+a.button:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.tech-page .tech-intro-actions .button {
+.button.button-compact {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1823,8 +1824,9 @@ summary {
   padding: 10px 14px;
   font-size: 13px;
 }
-.tech-page .tech-intro-actions .button:hover,
-.tech-page .tech-intro-actions .button:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.context-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 24px;
 }
