@@ -6,10 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Selected work and contributions from Danielle Penz across advocacy, public speaking, education, and technology.">
-    <title>Portfolio design preview | Danielle Penz</title>
+    <title>Portfolio structure preview | Danielle Penz</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="css/style.css">
-    <style>/* Portfolio-only additions; load after the shared style.css. */
+    <style>
+/* Portfolio-only additions; load after the shared style.css. */
+.portfolio-page .portfolio-project + .portfolio-project {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
 .portfolio-page .content-section {
   column-gap: clamp(36px, 5.7vw, 64px);
   padding-block: clamp(40px, 5vw, 64px);
@@ -145,6 +151,125 @@
   .portfolio-page .portfolio-section-art + * { grid-column: 1; }
   .portfolio-page .portfolio-content-card { padding: 24px; }
 }
+
+/* Keep the professional-updates link with the training illustration. */
+.portfolio-page .portfolio-training-visual {
+  grid-column: 1;
+  justify-self: center;
+  align-self: start;
+  width: min(100%, 310px);
+}
+.portfolio-page .portfolio-training-visual .portfolio-section-art { width: 100%; }
+.portfolio-page .portfolio-training-visual > p {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 0;
+  text-align: center;
+}
+.portfolio-page .portfolio-linkedin-link {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 48px;
+  text-wrap: balance;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.portfolio-page .portfolio-linkedin-link > svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+.portfolio-page .portfolio-linkedin-link > span { min-width: 0; }
+.portfolio-page .portfolio-training-visual + .portfolio-training { grid-column: 2; }
+@media (max-width: 700px) {
+  .portfolio-page .portfolio-training-visual { width: min(100%, 220px); }
+  .portfolio-page .portfolio-training-visual + .portfolio-training { grid-column: 1; }
+}
+
+.portfolio-page .portfolio-linkedin-link:hover > span,
+.portfolio-page .portfolio-linkedin-link:focus-visible > span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* Portfolio structure review: scoped to this page. */
+.portfolio-page #main-content > .portfolio-intro {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, .65fr);
+  align-items: center;
+  gap: 32px;
+  padding-block: 32px 28px;
+}
+.portfolio-page #main-content > .portfolio-intro h1 {
+  font-size: clamp(34px, 3.8vw, 48px);
+}
+.portfolio-page #main-content > .portfolio-intro .eyebrow { margin-bottom: 16px; }
+.portfolio-page #main-content > .portfolio-intro .page-lead {
+  font-size: 18px;
+  margin-top: 16px;
+}
+.portfolio-page #main-content > .portfolio-intro > .portfolio-art {
+  width: min(100% - 32px, 220px);
+  margin: 16px;
+  align-self: center;
+}
+.portfolio-page .portfolio-intro .portfolio-art::before,
+.portfolio-page .portfolio-intro .portfolio-art::after { width: 40px; height: 40px; }
+.portfolio-page .portfolio-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding-block: 12px 20px;
+}
+.portfolio-page .portfolio-jump-links a {
+  display: inline-block;
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.portfolio-page .portfolio-jump-links a::after { content: none; }
+.portfolio-page .content-section[id] { scroll-margin-top: 24px; }
+.portfolio-page .portfolio-speaking-section .portfolio-work-list { display: block; }
+.portfolio-page .portfolio-projects-list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.portfolio-page .portfolio-projects-list .portfolio-project + .portfolio-project {
+  margin: 0;
+  padding: 0 0 0 32px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+.portfolio-page .portfolio-projects-list h3 { font-size: clamp(24px, 2.3vw, 28px); }
+.portfolio-page .portfolio-projects-section > .portfolio-contribution-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .portfolio-page #main-content > .portfolio-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px;
+  }
+  .portfolio-page #main-content > .portfolio-intro > .portfolio-art {
+    width: 150px;
+    justify-self: end;
+  }
+  .portfolio-page .portfolio-jump-links { gap: 4px 20px; }
+  .portfolio-page .portfolio-projects-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .portfolio-page .portfolio-projects-list .portfolio-project + .portfolio-project {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
 </style>
     <script src="js/main.js" defer></script>
 </head>
@@ -176,7 +301,7 @@
                 <h1 id="page-title">Selected work &amp; contributions.</h1>
 
                 <p class="page-lead">
-                    Advocacy, public speaking, education, and technology.
+                    Advocacy, public speaking, and education at the intersection of survivor leadership, technology, and cybersecurity.
                 </p>
             </div>
 
@@ -212,7 +337,14 @@
             </div>
         </section>
 
-        <section class="content-section portfolio-collection" aria-labelledby="collection-title">
+        <nav class="portfolio-jump-links" aria-label="Explore this portfolio">
+            <a href="#advocacy">Advocacy &amp; education</a>
+            <a href="#speaking">Speaking</a>
+            <a href="#projects">Projects</a>
+            <a href="#professional-development">Professional development</a>
+        </nav>
+
+        <section id="advocacy" class="content-section portfolio-collection" aria-labelledby="collection-title">
             <div>
                 <p class="eyebrow">Selected work</p>
                 <h2 id="collection-title">Advocacy through education.</h2>
@@ -254,42 +386,61 @@
             </article>
         </section>
 
-        <section class="content-section" aria-labelledby="contributions-title">
+        <section id="speaking" class="content-section portfolio-speaking-section" aria-labelledby="contributions-title">
             <div>
-                <p class="eyebrow">Speaking &amp; projects</p>
-                <h2 id="contributions-title">Selected contributions.</h2>
-                </div>
+                <p class="eyebrow">Public speaking</p>
+                <h2 id="contributions-title">Speaking Engagements</h2>
+            </div>
             <div class="portfolio-section-art" aria-hidden="true">
                     <svg viewBox="0 0 340 240" fill="none" focusable="false"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="149" y="53" width="42" height="91" rx="21"/><path d="M133 111v14a37 37 0 0 0 74 0v-14M170 162v36M143 198h54"/><path d="M35 76V30h46M259 210h46v-46" stroke-width="2"/></g></svg>
                 </div>
             <div class="portfolio-work-list">
-                <article>
-                    <p class="eyebrow">Speaking</p>
-                    <h3>Speaking Engagements</h3>
+                <article aria-labelledby="contributions-title">
                     <p>Bringing lived experience and survivor perspectives into conversations about human trafficking, advocacy, education, and related issues.</p>
                     <p class="eyebrow portfolio-speaking-organizations">Selected organizations</p>
                     <p>Eden’s Glory — 2026</p>
                     <p class="portfolio-contribution-note"><em>More engagements to come.</em></p>
                     <a class="text-link" href="speaking.html">View speaking topics <span aria-hidden="true">↗</span></a>
                 </article>
-                <article>
-                    <p class="eyebrow">Projects</p>
-                    <h3>Human Trafficking Resources Database</h3>
-                    <p class="portfolio-project-status">In development</p>
-                    <p>A structured collection designed to make resources and support options related to human trafficking easier to identify and navigate.</p>
-                    <p class="portfolio-contribution-note"><em>More projects to come.</em></p>
-                </article>
             </div>
         </section>
 
-        <section class="content-section" aria-labelledby="training-title">
+        <section id="projects" class="content-section portfolio-projects-section" aria-labelledby="projects-title">
+            <div>
+                <p class="eyebrow">Technology &amp; survivor-informed solutions</p>
+                <h2 id="projects-title">Projects</h2>
+            </div>
+            <div class="portfolio-work-list portfolio-projects-list">
+                <article class="portfolio-project">
+                        <h3>Survivor-Centered Digital Safety Application</h3>
+                        <p class="portfolio-project-status">Collaborative project · In development · 2026</p>
+                        <p>A trauma-informed application addressing image-based sexual abuse, digital safety, and technology-facilitated exploitation.</p>
+                        <p>Contributions include frontend development, UI/UX design, web accessibility, and resource integration.</p>
+                </article>
+                <article class="portfolio-project">
+                        <h3>Human Trafficking Resources Database</h3>
+                        <p class="portfolio-project-status">In development</p>
+                        <p>A structured collection designed to make resources and support options related to human trafficking easier to identify and navigate.</p>
+                </article>
+            </div>
+            <p class="portfolio-contribution-note"><em>More projects to come.</em></p>
+        </section>
+
+        <section id="professional-development" class="content-section" aria-labelledby="training-title">
             <div>
                 <p class="eyebrow">Professional development</p>
                 <h2 id="training-title">Training, certificates &amp; programs.</h2>
                 </div>
+            <div class="portfolio-training-visual">
             <div class="portfolio-section-art" aria-hidden="true">
                     <svg viewBox="0 0 340 240" fill="none" focusable="false"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="81" y="68" width="178" height="121"/><path d="M124 101h92M142 119h56"/><circle cx="218" cy="153" r="12"/><path d="m210 162-4 26 12-7 12 7-4-26"/><path d="M35 76V30h46M259 210h46v-46" stroke-width="2"/></g></svg>
                 </div>
+                <p><a class="button portfolio-linkedin-link" href="https://www.linkedin.com/in/daniellepenz" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <circle cx="4.5" cy="4.5" r="2.2" />
+                    <path
+                        d="M2.5 8h4v13h-4zM9 8h3.8v1.8h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6V21h-4v-6.5c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9V8Z" />
+                </svg><span>Technical work &amp; updates on LinkedIn <span aria-hidden="true">↗</span></span></a></p>
+            </div>
             <div class="portfolio-training">
                 <details class="credential-group">
                     <summary>Technology &amp; software development</summary>
@@ -298,6 +449,9 @@
                         <li><h3>Intro to Programming (ITP)</h3><p>Certificate of Completion · 2026</p></li>
                         <li><h3>Front End Development</h3><p>Currently in training · 2026</p></li>
                         <li><h3>Back End Development</h3><p>Upcoming training · 2027</p></li>
+                        <li><h3>Microsoft CyberSHEcurity Challenge</h3><p>Women in CyberSecurity (WiCyS) × Microsoft</p><p>Certificate of Attendance · 2026</p></li>
+                        <li><h3>Build Beyond Hackathon</h3><p>Girl Develop It (GDI)</p><p>Collaboratively developed a survivor-centered application for image searches, safe evidence collection, and access to resources addressing image-based sexual abuse and digital exploitation.</p><p>First Place &amp; Crowd Favorite Award · 2026</p></li>
+                        <li><h3>Cybersecurity Foundations | IBM SkillsBuild</h3><p>Digital credential · 2026</p></li>
                     </ul>
                 </details>
                 <details class="credential-group">
@@ -305,9 +459,10 @@
                     <ul class="credential-list">
                         <li><h3>International Organization for Migration (IOM / UN Migration) — Counter-Trafficking Essentials</h3><p>Certificate of Completion · 2026</p></li>
                         <li><h3>Polaris — Human Trafficking 101</h3><p>Certificate of Completion · 2026</p></li>
-                        <li><h3>STRAND² Solutions — 45-Hour Crime Victim Advocates Course</h3><p>Currently in training · 2026</p></li>
-                        <li><h3>Rebecca Bender Initiative — Elevate Academy</h3><p>Graduate / Certificate of Completion · 2026</p><p>Life Plan Launch · Professional Development · Speaker U</p></li>
-                        <li><h3>Begin Again — ILEAD Leadership Academy</h3><p>Currently participating · 2026</p></li>
+                        <li><h3>STRAND² Solutions — 45-Hour Crime Victim Advocates Course</h3><p>Certificate of Completion · 2026</p></li>
+                        <li><h3>National Advocate Credentialing Program (NACP)</h3><p>Credential application submitted · Awaiting review</p></li>
+                        <li><h3>Rebecca Bender Initiative — Elevate Academy</h3><p>Graduated / Certificate of Completion · 2026</p><p>Life Plan Launch · Professional Development · Speaker U</p></li>
+                        <li><h3>Begin Again — ILEAD Leadership Academy</h3><p>Certificate of Completion · 2026</p></li>
                     </ul>
                 </details>
                 <details class="credential-group">
@@ -315,15 +470,15 @@
                     <ul class="credential-list">
                         <li><h3>Sophworks Recovery Group — Movement Worker Workshop</h3><p>Certificate of Completion · 2026</p></li>
                         <li><h3>STAND Program / World Without Exploitation — When Technology Becomes the Cage: Digital Coercion, Credibility Distortion, and What Frontline Providers Need to Know</h3><p>Attended · 2026</p></li>
-                        <li><h3>International Human Trafficking &amp; Social Justice Conference</h3><p>Upcoming · 2026</p></li>
+                        <li><h3>International Human Trafficking &amp; Social Justice Conference</h3><p>Attended · 2026</p></li>
                         <li><h3>TalkingParents / Kind Mama — High Conflict Co-Parenting Webinar</h3><p>Certificate of Completion · 2026</p></li>
                     </ul>
                 </details>
                 <details class="credential-group">
                     <summary>Programs</summary>
                     <ul class="credential-list">
-                        <li><h3>Eden’s Glory</h3><p>Graduate · 2025</p></li>
-                        <li><h3>Every ONE Free</h3><p>Currently attending · 2026</p></li>
+                        <li><h3>Eden’s Glory</h3><p>Graduated · 2025</p></li>
+                        <li><h3>Every ONE Free</h3><p>Graduated · 2026</p></li>
                     </ul>
                 </details>
             </div>
