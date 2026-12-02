@@ -1844,18 +1844,12 @@ a.button:focus-visible {
 .tech-card h2[id],
 .callout h2[id] { scroll-margin-top: 24px; }
 
-/* Keep Advocacy section links in one balanced desktop row. */
-.advocacy-page .page-jump-links {
-  display: grid;
-  align-items: stretch;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Give Advocacy jump buttons the full introduction width without resizing them. */
+.advocacy-page .advocacy-intro { row-gap: 24px; }
+.advocacy-page .advocacy-intro > .page-jump-links {
+  grid-column: 1 / -1;
+  margin-top: 0;
 }
-.advocacy-page .page-jump-links .button {
-  min-width: 0;
-  padding-inline: 10px;
-}
-@media (min-width: 901px) {
-  .advocacy-page .page-jump-links {
-    grid-template-columns: 1.35fr 1fr 1.1fr .95fr;
-  }
+@media (max-width: 700px) {
+  .advocacy-page .advocacy-intro > .page-jump-links { grid-row: 2; }
 }
