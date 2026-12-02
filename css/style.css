@@ -1854,20 +1854,20 @@ a.button:focus-visible {
   .advocacy-page .advocacy-intro > .page-jump-links { grid-row: 2; }
 }
 
-/* Shared portrait composition with image-specific, proportional sizing. */
+/* Fuller uncropped portraits share a right edge and keep natural proportions. */
 #main-content > :is(.hero, .photo-intro) {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   column-gap: 48px;
 }
 #main-content > :is(.hero, .page-intro) > .portrait-intro-frame {
   width: calc(100% - 40px);
-  max-width: 340px;
-  align-self: center;
-  justify-self: center;
+  max-width: 400px;
+  align-self: start;
+  justify-self: end;
   margin: 20px;
 }
-#main-content > .hero > .portrait-intro-frame { max-width: 320px; }
-.speaking-page #main-content > .page-intro > .portrait-intro-frame { max-width: 360px; }
+#main-content > .hero > .portrait-intro-frame { max-width: 380px; }
+.speaking-page #main-content > .page-intro > .portrait-intro-frame { max-width: 420px; }
 .portrait-intro-frame img {
   width: 100%;
   height: auto;
@@ -1880,7 +1880,11 @@ a.button:focus-visible {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  #main-content > :is(.hero, .page-intro) > .portrait-intro-frame { max-width: 280px; }
-  .speaking-page #main-content > .page-intro > .portrait-intro-frame { max-width: 300px; }
+  #main-content > :is(.hero, .page-intro) > .portrait-intro-frame {
+    max-width: 320px;
+    justify-self: center;
+  }
+  #main-content > .hero > .portrait-intro-frame { max-width: 300px; }
+  .speaking-page #main-content > .page-intro > .portrait-intro-frame { max-width: 340px; }
 }
 
