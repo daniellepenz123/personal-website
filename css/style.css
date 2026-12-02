@@ -1830,3 +1830,16 @@ a.button:focus-visible {
   gap: 8px;
   margin-block: 24px;
 }
+
+/* Compact section navigation for longer pages. */
+.page-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0;
+}
+.page-jump-links a::after { content: none; }
+.content-section h2[id],
+.tech-card h2[id],
+.callout h2[id] { scroll-margin-top: 24px; }
