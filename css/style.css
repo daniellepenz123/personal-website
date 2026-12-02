@@ -1847,6 +1847,7 @@ a.button:focus-visible {
 /* Keep Advocacy section links in one balanced desktop row. */
 .advocacy-page .page-jump-links {
   display: grid;
+  align-items: stretch;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .advocacy-page .page-jump-links .button {
