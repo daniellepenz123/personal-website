@@ -8,7 +8,7 @@
         content="Selected work and contributions from Danielle Penz across advocacy, public speaking, education, and technology.">
     <title>Portfolio | Danielle Penz</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/portfolio.css?v=linkedin-hover-4">
+    <link rel="stylesheet" href="css/portfolio.css?v=portfolio-structure-1">
     <script src="js/main.js" defer></script>
 </head>
 
@@ -39,7 +39,7 @@
                 <h1 id="page-title">Selected work &amp; contributions.</h1>
 
                 <p class="page-lead">
-                    Advocacy, public speaking, education, and technology.
+                    Advocacy, public speaking, and education at the intersection of survivor leadership, technology, and cybersecurity.
                 </p>
             </div>
 
@@ -75,7 +75,14 @@
             </div>
         </section>
 
-        <section class="content-section portfolio-collection" aria-labelledby="collection-title">
+        <nav class="portfolio-jump-links" aria-label="Explore this portfolio">
+            <a href="#advocacy">Advocacy &amp; education</a>
+            <a href="#speaking">Speaking</a>
+            <a href="#projects">Projects</a>
+            <a href="#professional-development">Professional development</a>
+        </nav>
+
+        <section id="advocacy" class="content-section portfolio-collection" aria-labelledby="collection-title">
             <div>
                 <p class="eyebrow">Selected work</p>
                 <h2 id="collection-title">Advocacy through education.</h2>
@@ -117,43 +124,47 @@
             </article>
         </section>
 
-        <section class="content-section" aria-labelledby="contributions-title">
+        <section id="speaking" class="content-section portfolio-speaking-section" aria-labelledby="contributions-title">
             <div>
-                <p class="eyebrow">Speaking &amp; projects</p>
-                <h2 id="contributions-title">Selected contributions.</h2>
-                </div>
+                <p class="eyebrow">Public speaking</p>
+                <h2 id="contributions-title">Speaking Engagements</h2>
+            </div>
             <div class="portfolio-section-art" aria-hidden="true">
                     <svg viewBox="0 0 340 240" fill="none" focusable="false"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="149" y="53" width="42" height="91" rx="21"/><path d="M133 111v14a37 37 0 0 0 74 0v-14M170 162v36M143 198h54"/><path d="M35 76V30h46M259 210h46v-46" stroke-width="2"/></g></svg>
                 </div>
             <div class="portfolio-work-list">
-                <article>
-                    <p class="eyebrow">Speaking</p>
-                    <h3>Speaking Engagements</h3>
+                <article aria-labelledby="contributions-title">
                     <p>Bringing lived experience and survivor perspectives into conversations about human trafficking, advocacy, education, and related issues.</p>
                     <p class="eyebrow portfolio-speaking-organizations">Selected organizations</p>
                     <p>Eden’s Glory — 2026</p>
                     <p class="portfolio-contribution-note"><em>More engagements to come.</em></p>
                     <a class="text-link" href="speaking.html">View speaking topics <span aria-hidden="true">↗</span></a>
                 </article>
-                <article>
-                    <p class="eyebrow">Projects</p>
-                    <div class="portfolio-project">
+            </div>
+        </section>
+
+        <section id="projects" class="content-section portfolio-projects-section" aria-labelledby="projects-title">
+            <div>
+                <p class="eyebrow">Technology &amp; survivor-informed solutions</p>
+                <h2 id="projects-title">Projects</h2>
+            </div>
+            <div class="portfolio-work-list portfolio-projects-list">
+                <article class="portfolio-project">
                         <h3>Survivor-Centered Digital Safety Application</h3>
                         <p class="portfolio-project-status">Collaborative project · In development · 2026</p>
                         <p>A trauma-informed application addressing image-based sexual abuse, digital safety, and technology-facilitated exploitation.</p>
                         <p>Contributions include frontend development, UI/UX design, web accessibility, and resource integration.</p>
-                    </div>
-                    <div class="portfolio-project">
+                </article>
+                <article class="portfolio-project">
                         <h3>Human Trafficking Resources Database</h3>
                         <p class="portfolio-project-status">In development</p>
                         <p>A structured collection designed to make resources and support options related to human trafficking easier to identify and navigate.</p>
-                    </div>
-                    <p class="portfolio-contribution-note"><em>More projects to come.</em></p>
                 </article>
             </div>
+            <p class="portfolio-contribution-note"><em>More projects to come.</em></p>
         </section>
 
-        <section class="content-section" aria-labelledby="training-title">
+        <section id="professional-development" class="content-section" aria-labelledby="training-title">
             <div>
                 <p class="eyebrow">Professional development</p>
                 <h2 id="training-title">Training, certificates &amp; programs.</h2>
