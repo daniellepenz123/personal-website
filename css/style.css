@@ -1808,3 +1808,23 @@ summary {
     padding-bottom: 24px;
   }
 }
+
+/* Tech introduction links match the compact portfolio navigation buttons. */
+.tech-page .tech-intro-actions {
+  gap: 8px;
+  margin-top: 24px;
+}
+.tech-page .tech-intro-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.tech-page .tech-intro-actions .button:hover,
+.tech-page .tech-intro-actions .button:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
